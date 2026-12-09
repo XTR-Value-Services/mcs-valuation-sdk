@@ -5,7 +5,7 @@ repository contains developer guides, examples, and package downloads for vendor
 
 | Language | Package | Current release | Documentation |
 | --- | --- | --- | --- |
-| Python | `mcs-valuation-sdk` | `0.1.0rc5` — prerelease | [Python guide](python/README.md) |
+| Python | `mcs-valuation-sdk` | `0.1.0rc6` — prerelease | [Python guide](python/README.md) |
 
 Additional language SDKs will appear here when available.
 
@@ -13,7 +13,7 @@ Additional language SDKs will appear here when available.
 
 1. Obtain an approved MCS public client registration and access to the organizations
    your application will use.
-2. Install the package from [Releases](https://github.com/XTR-Value-Services/mcs-valuation-sdk/releases).
+2. Install the Python prerelease with `python -m pip install "mcs-valuation-sdk==0.1.0rc6"`.
 3. Follow the [Python quickstart](python/docs/quickstart.md), using your own client,
    organization, profile, and plugin-compatible parcel input.
 

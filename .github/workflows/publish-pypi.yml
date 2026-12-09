@@ -1,0 +1,66 @@
+name: Publish Python to PyPI
+run-name: Publish Python ${{ inputs.version }} to PyPI
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Reviewed Python release version
+        required: true
+        default: '0.1.0rc6'
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: pypi-${{ inputs.version }}
+  cancel-in-progress: false
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Download and verify the reviewed GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          python -c 'import os,re; assert re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+(?:rc[0-9]+)?", os.environ["VERSION"])'
+          gh release view "python-v$VERSION" --json isDraft --jq '.isDraft' | grep -qx false
+          gh release download "python-v$VERSION" --pattern '*.whl' --pattern SHA256SUMS --dir incoming
+          python .github/scripts/verify_release.py "$VERSION" "python/releases/$VERSION.json" incoming
+          mkdir dist
+          cp incoming/*.whl dist/
+      - name: Check metadata and isolated installation
+        run: |
+          python -m pip install twine
+          python -m twine check --strict dist/*
+          python -m venv /tmp/mcs-pypi-check
+          /tmp/mcs-pypi-check/bin/python -m pip install --index-url https://pypi.org/simple dist/*.whl
+          /tmp/mcs-pypi-check/bin/python -m pip check
+          /tmp/mcs-pypi-check/bin/python -I -c 'import mcs_valuation; from importlib.metadata import version; assert mcs_valuation.__version__ == version("mcs-valuation-sdk")'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: pypi-wheel
+          path: dist/*.whl
+          if-no-files-found: error
+          retention-days: 7
+  publish:
+    needs: validate
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/mcs-valuation-sdk/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
+        with:
+          name: pypi-wheel
+          path: dist
+      - name: Publish the verified wheel with Trusted Publishing
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3

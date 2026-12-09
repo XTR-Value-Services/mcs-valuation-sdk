@@ -3,23 +3,23 @@
 Typed, synchronous access to MCS Valuation for desktop applications and other
 Python integrations that use interactive sign-in.
 
-**Current version:** `0.1.0rc5` (prerelease). Compatibility is verified on Windows
+**Current version:** `0.1.0rc6` (prerelease). Compatibility is verified on Windows
 and Linux with Python 3.11, 3.12, and 3.13. The package requires Python 3.11 or later;
 other versions and operating systems have not been verified for this release.
 
 ## Install
 
-Create a virtual environment, then install the wheel:
+Create a virtual environment, then install the prerelease from PyPI:
 
 ```sh
-python -m pip install "https://github.com/XTR-Value-Services/mcs-valuation-sdk/releases/download/python-v0.1.0rc5/mcs_valuation_sdk-0.1.0rc5-py3-none-any.whl"
+python -m pip install "mcs-valuation-sdk==0.1.0rc6"
 ```
 
-Alternatively, download the wheel and `SHA256SUMS` from the
-[Python release](https://github.com/XTR-Value-Services/mcs-valuation-sdk/releases/tag/python-v0.1.0rc5),
-verify the checksum, and install the local wheel with `python -m pip install`.
-The Valuation package is distributed through GitHub Releases; these instructions
-do not assume it is published on PyPI.
+Pin the version above for reproducible integration testing. To request the latest
+available release, including prereleases, use `python -m pip install --upgrade --pre mcs-valuation-sdk`.
+
+The same wheel and its SHA256 checksum are also available from the
+[Python release](https://github.com/XTR-Value-Services/mcs-valuation-sdk/releases/tag/python-v0.1.0rc6).
 
 Installation resolves `xtr-identity==0.1.0rc7` and Requests from the configured
 Python package index. You do not need .NET, a backend checkout, or database access.
@@ -29,10 +29,10 @@ Python package index. You do not need .NET, a backend checkout, or database acce
 You need an approved MCS public client ID, the required Valuation scopes, a grant
 for each organization you will access, and the relevant user permissions and
 service entitlement. Installing the package does not provision access.
-See [access setup](docs/access.md).
+See [access setup](https://github.com/XTR-Value-Services/mcs-valuation-sdk/blob/main/python/docs/access.md).
 
-Start with the [quickstart](docs/quickstart.md) and the runnable
-[calculation](examples/calculate.py) and [batch](examples/batch.py) examples.
+Start with the [quickstart](https://github.com/XTR-Value-Services/mcs-valuation-sdk/blob/main/python/docs/quickstart.md) and the runnable
+[calculation](https://github.com/XTR-Value-Services/mcs-valuation-sdk/blob/main/python/examples/calculate.py) and [batch](https://github.com/XTR-Value-Services/mcs-valuation-sdk/blob/main/python/examples/batch.py) examples.
 
 ## What the package provides
 
@@ -48,8 +48,8 @@ acceptable for your business purpose. Inspect parcel completeness and diagnostic
 
 ## Guides
 
-[Quickstart](docs/quickstart.md) · [Access](docs/access.md) ·
-[Calculations](docs/calculations.md) · [Batches](docs/batches.md) ·
-[Integration behavior](docs/integration.md) · [API reference](docs/api-reference.md)
+[Quickstart](https://github.com/XTR-Value-Services/mcs-valuation-sdk/blob/main/python/docs/quickstart.md) · [Access](https://github.com/XTR-Value-Services/mcs-valuation-sdk/blob/main/python/docs/access.md) ·
+[Calculations](https://github.com/XTR-Value-Services/mcs-valuation-sdk/blob/main/python/docs/calculations.md) · [Batches](https://github.com/XTR-Value-Services/mcs-valuation-sdk/blob/main/python/docs/batches.md) ·
+[Integration behavior](https://github.com/XTR-Value-Services/mcs-valuation-sdk/blob/main/python/docs/integration.md) · [API reference](https://github.com/XTR-Value-Services/mcs-valuation-sdk/blob/main/python/docs/api-reference.md)
 
 Licensed under MIT. See the release's license and third-party notices.
