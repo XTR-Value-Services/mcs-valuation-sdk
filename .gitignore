@@ -1,0 +1,16 @@
+.venv*/
+.local/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.mypy_cache/
+build/
+dist/
+artifacts/
+obj/
+bin/
+.env
+.env.*
+*.pfx
+*.p12
+*.key
