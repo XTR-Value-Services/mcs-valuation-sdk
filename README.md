@@ -7,7 +7,7 @@ repository contains developer guides, examples, and package downloads for vendor
 | --- | --- | --- | --- |
 | Python | `mcs-valuation-sdk` | `0.1.0rc6` — prerelease | [Python guide](python/README.md) |
 
-Additional language SDKs will appear here when available.
+The [.NET SDK candidate](dotnet/README.md) supports Desktop, Blazor Server and WebAssembly with one package. Publication awaits live web acceptance.
 
 ## Get started
 
