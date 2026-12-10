@@ -26,6 +26,11 @@ They preserve `RawResult`, `RawDiagnostics`, and ambiguous/headerless diagnostic
 lines in `UnparsedDiagnostics`. Successful HTTP status and completed processing
 do not establish that every parcel is valid or that the valuation is acceptable.
 
+A service can return HTTP 200 with diagnostics and an empty result. The calculation
+helpers reject this with `ValuationResponseException`; its `Body` preserves the
+complete response for diagnosis. Use the lower-level `GetOnDemandCalcAsync` or
+`ReplayAsync` when you need the typed envelope even if no calculation result exists.
+
 | Exception | Caller action |
 | --- | --- |
 | `ValuationApiException` | Inspect status, safe headers and body; handle permission, validation, conflict or service errors. |
