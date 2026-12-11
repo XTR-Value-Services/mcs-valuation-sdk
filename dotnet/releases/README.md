@@ -1,4 +1,23 @@
-# .NET release approvals
+# .NET releases
+
+## Published prerelease: 0.1.0-rc.1
+
+`MCS.Valuation 0.1.0-rc.1` was published on December 11, 2026 and is available on
+[NuGet](https://www.nuget.org/packages/MCS.Valuation/0.1.0-rc.1).
+
+```powershell
+dotnet add package MCS.Valuation --version 0.1.0-rc.1
+```
+
+- [GitHub prerelease and package checksum](https://github.com/XTR-Value-Services/mcs-valuation-sdk/releases/tag/dotnet-v0.1.0-rc.1)
+- [Successful NuGet publishing workflow](https://github.com/XTR-Value-Services/mcs-valuation-sdk/actions/runs/48863037364)
+- [Release approval manifest](0.1.0-rc.1.json)
+
+Installation was verified using NuGet.org as the only package source and an empty
+package cache. A .NET 10 consumer built with zero warnings and errors and ran
+successfully. The installed SDK assembly matched the tested release binary.
+
+## Release approvals
 
 Create `<version>.json` only after the exact candidate passes release acceptance.
 It records the package filename, version and SHA256 plus boolean acceptance gates:
@@ -11,5 +30,5 @@ contains only release approval and artifact identity. Never mark an unrun or
 failed check as passed. Authentication and token-renewal testing belongs to the
 XTR Identity SDKs, not this release acceptance.
 
-The approval for `0.1.0-rc.1` records the tested candidate. Approval does not mean
-the package has been published to NuGet.
+An approval manifest records the tested candidate; publication is recorded
+separately above after the publishing workflow and NuGet installation succeed.
