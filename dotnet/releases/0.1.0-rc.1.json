@@ -1,0 +1,15 @@
+{
+    "package": "MCS.Valuation.0.1.0-rc.1.nupkg",
+    "version": "0.1.0-rc.1",
+    "sha256": "882a2aaf698a0a71d8e8da2b11b6d45d8683f315813d3ececde8c17eb3c4556f",
+    "acceptance": {
+        "windows": true,
+        "linux": true,
+        "desktop": true,
+        "server": true,
+        "webassembly": true,
+        "browser_storage": true,
+        "cors_deployed": true,
+        "package_audit": true
+    }
+}

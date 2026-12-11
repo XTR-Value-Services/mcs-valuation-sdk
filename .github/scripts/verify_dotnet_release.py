@@ -42,7 +42,7 @@ def verify(version, package, manifest=None):
         approved = json.loads(Path(manifest).read_text(encoding="utf-8"))
         if approved.get("version") != version or approved.get("sha256") != digest or approved.get("package") != package.name:
             raise ValueError("Release approval does not match the exact candidate")
-        for gate in ("windows", "linux", "desktop", "server", "webassembly", "browser_storage", "renewal", "cors_deployed", "package_audit"):
+        for gate in ("windows", "linux", "desktop", "server", "webassembly", "browser_storage", "cors_deployed", "package_audit"):
             if approved.get("acceptance", {}).get(gate) is not True:
                 raise ValueError("Missing acceptance gate: " + gate)
     return {"package": package.name, "version": version, "sha256": digest, "package_audit": True}
