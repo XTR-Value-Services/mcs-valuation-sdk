@@ -4,7 +4,8 @@ Use .NET 10 with current servicing updates. Obtain an approved MCS public client
 registration, API scopes and organization grants. Use separate native, server,
 and browser registrations. No client secret belongs in these applications.
 
-After the prerelease is published:
+Install the [published prerelease from NuGet](https://www.nuget.org/packages/MCS.Valuation/0.1.0-rc.1)
+and the Identity package for your application:
 
 ```powershell
 dotnet add package MCS.Valuation --version 0.1.0-rc.1
@@ -12,8 +13,8 @@ dotnet add package XTR.Identity.Desktop --version 0.1.0-rc.7
 ```
 
 Substitute `XTR.Identity.BlazorServer` or `XTR.Identity.BlazorWebAssembly` for the
-second command when appropriate. During acceptance, restore from the maintainer's
-local candidate feed plus NuGet.org. Never assume a candidate is publicly available.
+second command when appropriate. Restore these packages from NuGet.org; no local
+candidate feed is required.
 
 Configure the MCS Identity connection at startup with an additional resource:
 

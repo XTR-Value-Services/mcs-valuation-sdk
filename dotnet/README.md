@@ -2,8 +2,15 @@
 
 One .NET 10 SDK supports **Desktop**, **Blazor Server**, and **Blazor WebAssembly**.
 Use `MCS.Valuation` with the appropriate XTR Identity platform package. The current
-`0.1.0-rc.1` candidate has passed valuation release acceptance and is prepared for
-publication; it is not yet published.
+`0.1.0-rc.1` prerelease is [published on NuGet](https://www.nuget.org/packages/MCS.Valuation/0.1.0-rc.1).
+
+```powershell
+dotnet add package MCS.Valuation --version 0.1.0-rc.1
+```
+
+Installation from NuGet.org into a fresh package cache, followed by building and
+running a .NET 10 consumer, was verified on December 11, 2026. See the
+[release documentation](releases/README.md).
 
 | Application | Identity package | Example |
 | --- | --- | --- |

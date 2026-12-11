@@ -6,8 +6,18 @@ repository contains developer guides, examples, and package downloads for vendor
 | Language | Package | Current release | Documentation |
 | --- | --- | --- | --- |
 | Python | `mcs-valuation-sdk` | `0.1.0rc6` — prerelease | [Python guide](python/README.md) |
+| .NET | [MCS.Valuation](https://www.nuget.org/packages/MCS.Valuation/0.1.0-rc.1) | `0.1.0-rc.1` — prerelease | [.NET guide](dotnet/README.md) |
 
-The [.NET SDK candidate](dotnet/README.md) supports Desktop, Blazor Server and WebAssembly with one package. Publication awaits live web acceptance.
+The [.NET SDK](dotnet/README.md) is available on NuGet and supports Desktop, Blazor
+Server and WebAssembly with one package.
+
+```powershell
+dotnet add package MCS.Valuation --version 0.1.0-rc.1
+```
+
+Follow the [.NET quickstart](dotnet/docs/quickstart.md) to configure the appropriate
+XTR Identity integration. See the [.NET release documentation](dotnet/releases/README.md)
+for publication and verification details.
 
 ## Get started
 
