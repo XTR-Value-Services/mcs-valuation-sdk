@@ -1,0 +1,256 @@
+@page "/"
+@namespace ValuationSample
+@using MCS.Valuation
+@using XTR.Identity
+@using Microsoft.AspNetCore.Components.Forms
+@using Microsoft.JSInterop
+@inject ValuationClient Root
+@inject IdentityApiClient Identity
+@inject IJSRuntime JavaScript
+@implements IDisposable
+
+<h1>MCS Valuation</h1>
+<p><a href="@(OperatingSystem.IsBrowser() ? "/customer-account" : "/customer-auth")">Connect or manage your account</a></p>
+<p>Use approved test data. Downloads and uploads in this example are limited to 32 MiB.</p>
+<fieldset disabled="@Busy">
+    <button @onclick="LoadOrganizationsAsync">Load organizations</button>
+    <label>Organization
+        <select @bind="OrganizationId">
+            <option value="">Choose an organization</option>
+            @foreach (IdentityOrganization Item in Organizations)
+            {
+                <option value="@Item.OrganizationId">@Item.OrganizationName</option>
+            }
+        </select>
+    </label>
+    <button @onclick="ReadAsync">Read plugins and profiles</button>
+    <p><label>Profile ID <input type="number" @bind="ProfileID" /></label></p>
+    <p><label>Parcel JSON <textarea @bind="Payload" rows="8" cols="70"></textarea></label></p>
+    <p><label>Load calculation JSON <InputFile OnChange="LoadCalculationFileAsync" accept=".json" /></label></p>
+    <button @onclick="CalculateAsync">Calculate</button>
+    <p><label>Execution ID <input @bind="ExecutionId" /></label> <button @onclick="ReplayAsync">Replay</button></p>
+    <h2>Batch</h2>
+    <p><InputFile OnChange="SelectFile" /> <label>Format <select @bind="Format"><option>JSON</option><option>ZIP</option><option>LZ4</option></select></label></p>
+    <label>Total parcels <input type="number" min="0" @bind="ParcelCount" /></label>
+    <button @onclick="CreateUploadAsync">Create and upload once</button>
+    <p><label>Batch ID <input type="number" @bind="BatchID" /></label> Retain this ID before starting.</p>
+    <button @onclick="StartAsync">Start once</button>
+    <button @onclick="ProgressAsync">Check progress</button>
+    <button @onclick="WaitAsync">Wait for terminal status</button>
+    <button @onclick="CancelServerAsync">Request server cancellation</button>
+    <button @onclick="DownloadResultsAsync">Download results</button>
+    <button @onclick="DownloadErrorsAsync">Download diagnostics</button>
+</fieldset>
+<button disabled="@(!Busy)" @onclick="CancelLocal">Stop local operation</button>
+<p role="status">@Message</p>
+<pre>@Output</pre>
+
+@code {
+    private const long MaximumBytes = 32 * 1024 * 1024;
+    private IdentityOrganization[] Organizations = Array.Empty<IdentityOrganization>();
+    private string OrganizationId = string.Empty;
+    private long ProfileID = 0;
+    private string Payload = "{}";
+    private string ExecutionId = string.Empty;
+    private string Format = "JSON";
+    private long ParcelCount = 0;
+    private long BatchID;
+    private IBrowserFile? File;
+    private bool Busy;
+    private string Message = string.Empty;
+    private string Output = string.Empty;
+    private CancellationTokenSource? Cancellation;
+
+    private ValuationClient Selected => Root.ForOrganization(Guid.Parse(OrganizationId));
+
+    private async Task RunAsync(Func<CancellationToken, Task> action)
+    {
+        Busy = true;
+        Message = "Working…";
+        Cancellation = new CancellationTokenSource();
+        try
+        {
+            await action(Cancellation.Token);
+            Message = "Finished. Inspect the result and diagnostics before accepting valuations.";
+        }
+        catch (ValuationApiException Error)
+        {
+            Message = Error.Message + " Inspect the API response below before another write.";
+            Output = Error.Body;
+        }
+        catch (ValuationException Error)
+        {
+            Message = Error.Message + " Retain the batch/execution ID. Do not automatically repeat writes.";
+        }
+        catch (OperationCanceledException)
+        {
+            Message = "Local operation stopped. The server job was not cancelled.";
+        }
+        catch (Exception)
+        {
+            Message = "The operation failed. Check your connection, input and permissions. Do not repeat uncertain writes.";
+        }
+        finally
+        {
+            Cancellation.Dispose();
+            Cancellation = null;
+            Busy = false;
+        }
+    }
+
+    private Task LoadOrganizationsAsync()
+    {
+        return RunAsync(async Token =>
+        {
+            Organizations = (await Identity.GetOrganizationsAsync(cancellationToken: Token)).Items;
+        });
+    }
+
+    private Task ReadAsync()
+    {
+        return RunAsync(async Token =>
+        {
+            ValuationClient Client = Selected;
+            Output = (await Client.Plugins.GetAllPluginNamesAsync(Token)).Value.ToJson();
+            Output += "\n" + (await Client.Profiles.GetOrganizationProfilesAsync(cancellationToken: Token)).Value.ToJson();
+        });
+    }
+
+    private Task CalculateAsync()
+    {
+        return RunAsync(async Token =>
+        {
+            CalculationResult<GetOnDemandOutput> Result = await Selected.Calculations.CalculateAsync(Payload, ProfileID, cancellationToken: Token);
+            ExecutionId = Result.ExecutionId ?? string.Empty;
+            Output = Result.RawResult + "\nDiagnostics:\n" + Result.RawDiagnostics;
+        });
+    }
+
+    private Task ReplayAsync()
+    {
+        return RunAsync(async Token =>
+        {
+            CalculationResult<ReplayOutput> Result = await Selected.Calculations.ReplayCalculationAsync(Guid.Parse(ExecutionId), Payload, Token);
+            Output = Result.RawResult + "\nDiagnostics:\n" + Result.RawDiagnostics;
+        });
+    }
+
+    private void SelectFile(InputFileChangeEventArgs args)
+    {
+        File = args.File;
+    }
+
+    private Task LoadCalculationFileAsync(InputFileChangeEventArgs args)
+    {
+        return RunAsync(async Token =>
+        {
+            using Stream Input = args.File.OpenReadStream(MaximumBytes, Token);
+            using StreamReader Reader = new StreamReader(Input);
+            Payload = await Reader.ReadToEndAsync(Token);
+        });
+    }
+
+    private Task CreateUploadAsync()
+    {
+        return RunAsync(async Token =>
+        {
+            if (File is null || File.Size > MaximumBytes || ParcelCount < 0)
+            {
+                throw new ArgumentException("Select valid input first.");
+            }
+            ValuationClient Client = Selected;
+            UploadBatchOutput Batch = (await Client.Batches.CreateBatchJobAsync(new CreateBatchProcessInput
+            {
+                ProfileID = ProfileID,
+                TotalParcels = ParcelCount,
+                InputOutputFileFormat = Enum.Parse<InputFileType>(Format)
+            }, Token)).Value;
+            BatchID = Batch.BatchID.Value;
+            StateHasChanged();
+            using Stream Input = File.OpenReadStream(MaximumBytes, Token);
+            await Client.Batches.UploadAsync(Batch, Input, cancellationToken: Token);
+        });
+    }
+
+    private Task StartAsync()
+    {
+        return RunAsync(async Token =>
+        {
+            Output = (await Selected.Batches.StartBatchJobAsync(BatchID, sendReport: false, cancellationToken: Token)).Value.ToJson();
+        });
+    }
+
+    private Task ProgressAsync()
+    {
+        return RunAsync(async Token =>
+        {
+            Output = (await Selected.Batches.GetBatchProgressAsync(BatchID, Token)).Value.ToJson();
+        });
+    }
+
+    private Task WaitAsync()
+    {
+        return RunAsync(async Token =>
+        {
+            Output = (await Selected.Batches.WaitAsync(BatchID, cancellationToken: Token)).Value.ToJson();
+        });
+    }
+
+    private Task CancelServerAsync()
+    {
+        return RunAsync(async Token =>
+        {
+            Output = (await Selected.Batches.CancelBatchJobAsync(BatchID, Token)).Value.ToJson();
+        });
+    }
+
+    private Task DownloadResultsAsync()
+    {
+        return DownloadAsync(BatchOutputKind.Results);
+    }
+
+    private Task DownloadErrorsAsync()
+    {
+        return DownloadAsync(BatchOutputKind.Errors);
+    }
+
+    private Task DownloadAsync(BatchOutputKind kind)
+    {
+        return RunAsync(async Token =>
+        {
+            using LimitedMemoryStream Bytes = new LimitedMemoryStream();
+            if (await Selected.Batches.DownloadAsync(BatchID, kind, Bytes, cancellationToken: Token))
+            {
+                Bytes.Position = 0;
+                using DotNetStreamReference Reference = new DotNetStreamReference(Bytes, leaveOpen: true);
+                await JavaScript.InvokeVoidAsync("saveValuationDownload", Token, kind == BatchOutputKind.Results ? "results.bin" : "errors.bin", Reference);
+            }
+            else
+            {
+                Output = "This output is absent.";
+            }
+        });
+    }
+
+    private void CancelLocal()
+    {
+        Cancellation?.Cancel();
+    }
+
+    public void Dispose()
+    {
+        Cancellation?.Cancel();
+    }
+
+    private sealed class LimitedMemoryStream : MemoryStream
+    {
+        public override ValueTask WriteAsync(ReadOnlyMemory<byte> buffer, CancellationToken cancellationToken = default)
+        {
+            if (Length + buffer.Length > MaximumBytes)
+            {
+                throw new IOException("The example download limit was exceeded.");
+            }
+            return base.WriteAsync(buffer, cancellationToken);
+        }
+    }
+}

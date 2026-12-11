@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+    <ItemGroup>
+        <PackageReference Include="XTR.Identity.BlazorServer" Version="0.1.0-rc.7" />
+        <RazorComponent Include="../Shared/Workbench.razor" Link="Components/Workbench.razor" />
+    </ItemGroup>
+</Project>
