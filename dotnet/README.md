@@ -27,8 +27,12 @@ Start with [setup and examples](docs/quickstart.md), then read
 [types and errors](docs/integration.md), [batch processing](docs/batches.md), and
 the [method/scope reference](docs/api-reference.md).
 
-The SDK depends on `XTR.Identity.Core` 0.1.0-rc.7. It does not contain login UI,
-store tokens, or reference backend assemblies. Source and tests are maintained
-privately; public distributions contain compiled binaries and vendor materials.
+The published SDK pins `XTR.Identity.Core` to `0.1.0-rc.7`. The `0.1.0-rc.2`
+candidate pins Core to `0.1.0-rc.8`. Use the matching platform version as
+described in the [quickstart](docs/quickstart.md).
+
+XTR Identity handles login and token storage. The Valuation SDK has no
+dependency on backend assemblies. Public packages contain compiled binaries
+and vendor documentation.
 
 MIT licensed. See [license](../LICENSE) and [third-party notices](THIRD-PARTY-NOTICES.md).

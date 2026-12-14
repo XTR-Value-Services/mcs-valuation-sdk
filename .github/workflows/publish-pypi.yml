@@ -6,7 +6,7 @@ on:
       version:
         description: Reviewed Python release version
         required: true
-        default: '0.1.0rc6'
+        default: '0.1.0rc7'
         type: string
 permissions:
   contents: read

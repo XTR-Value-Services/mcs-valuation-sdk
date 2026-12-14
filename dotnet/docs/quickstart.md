@@ -16,6 +16,18 @@ Substitute `XTR.Identity.BlazorServer` or `XTR.Identity.BlazorWebAssembly` for t
 second command when appropriate. Restore these packages from NuGet.org; no local
 candidate feed is required.
 
+### Testing the RC8 integration
+
+If you have the `MCS.Valuation` `0.1.0-rc.2` candidate, use version `0.1.0-rc.8`
+of the corresponding XTR Identity platform package. To run the examples with
+this pair, set `ValuationCandidateFeed` to the directory containing the candidate
+NuGet package. For example, from that directory in PowerShell, run
+`$env:ValuationCandidateFeed = (Get-Location).Path`. Return to the repository
+root and run the example commands below. Use `Remove-Item Env:ValuationCandidateFeed`
+to switch back to the published packages.
+
+### Configure the connection
+
 Configure the MCS Identity connection at startup with an additional resource:
 
 ```csharp

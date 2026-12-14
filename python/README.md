@@ -21,8 +21,16 @@ available release, including prereleases, use `python -m pip install --upgrade -
 The same wheel and its SHA256 checksum are also available from the
 [Python release](https://github.com/XTR-Value-Services/mcs-valuation-sdk/releases/tag/python-v0.1.0rc6).
 
-Installation resolves `xtr-identity==0.1.0rc7` and Requests from the configured
-Python package index. You do not need .NET, a backend checkout, or database access.
+The published `0.1.0rc6` wheel requires `xtr-identity==0.1.0rc7`. The
+`0.1.0rc7` candidate requires `xtr-identity==0.1.0rc8`. If you have the
+candidate wheel, install it from its directory in a fresh virtual environment.
+
+```sh
+python -m pip install ./mcs_valuation_sdk-0.1.0rc7-py3-none-any.whl
+```
+
+Pip resolves XTR Identity and Requests from the configured package index.
+You do not need .NET, a backend checkout, or database access.
 
 ## Before making requests
 

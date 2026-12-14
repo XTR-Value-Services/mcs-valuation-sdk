@@ -4,9 +4,16 @@
         <Nullable>enable</Nullable>
         <ImplicitUsings>enable</ImplicitUsings>
         <IsPackable>false</IsPackable>
+        <ValuationVersion>0.1.0-rc.1</ValuationVersion>
+        <XtrIdentityVersion>0.1.0-rc.7</XtrIdentityVersion>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(ValuationCandidateFeed)' != ''">
+        <RestoreAdditionalProjectSources>$(RestoreAdditionalProjectSources);$(ValuationCandidateFeed)</RestoreAdditionalProjectSources>
+        <ValuationVersion>0.1.0-rc.2</ValuationVersion>
+        <XtrIdentityVersion>0.1.0-rc.8</XtrIdentityVersion>
     </PropertyGroup>
     <ItemGroup>
-        <PackageReference Include="MCS.Valuation" Version="0.1.0-rc.1" />
+        <PackageReference Include="MCS.Valuation" Version="$(ValuationVersion)" />
         <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
         <PackageReference Include="Microsoft.Extensions.Validation" Version="10.0.16" Condition="'$(MSBuildProjectName)' != 'BlazorServer'" />
         <Compile Include="$(MSBuildThisFileDirectory)Shared/SampleConfiguration.cs" Link="SampleConfiguration.cs" />

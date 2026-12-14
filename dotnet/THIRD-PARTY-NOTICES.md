@@ -1,6 +1,7 @@
 # Third-party notices
 
-MCS.Valuation depends on XTR.Identity.Core 0.1.0-rc.7 (MIT).
+MCS.Valuation depends on XTR.Identity.Core (MIT). Version 0.1.0-rc.1 uses
+Identity 0.1.0-rc.7 and the 0.1.0-rc.2 candidate uses Identity 0.1.0-rc.8.
 The .NET runtime and libraries are provided by Microsoft under their applicable
 MIT notices. Platform examples additionally use the corresponding XTR Identity
 platform package and Microsoft ASP.NET Core packages. Their transitive dependency
