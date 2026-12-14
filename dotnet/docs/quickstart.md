@@ -1,5 +1,8 @@
 # Setup and examples
 
+For unattended services, see [managed workloads](../../workloads.md).
+The steps below cover interactive applications.
+
 Use .NET 10 with current servicing updates. Obtain an approved MCS public client
 registration, API scopes and organization grants. Use separate native, server,
 and browser registrations. No client secret belongs in these applications.
@@ -15,6 +18,18 @@ dotnet add package XTR.Identity.Desktop --version 0.1.0-rc.7
 Substitute `XTR.Identity.BlazorServer` or `XTR.Identity.BlazorWebAssembly` for the
 second command when appropriate. Restore these packages from NuGet.org; no local
 candidate feed is required.
+
+### Testing the RC8 integration
+
+If you have the `MCS.Valuation` `0.1.0-rc.3` candidate, use version `0.1.0-rc.8`
+of the corresponding XTR Identity platform package. To run the examples with
+this pair, set `ValuationCandidateFeed` to the directory containing the candidate
+NuGet package. For example, from that directory in PowerShell, run
+`$env:ValuationCandidateFeed = (Get-Location).Path`. Return to the repository
+root and run the example commands below. Use `Remove-Item Env:ValuationCandidateFeed`
+to switch back to the published packages.
+
+### Configure the connection
 
 Configure the MCS Identity connection at startup with an additional resource:
 

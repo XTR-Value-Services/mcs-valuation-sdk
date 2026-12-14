@@ -3,6 +3,6 @@
         <OutputType>Exe</OutputType>
     </PropertyGroup>
     <ItemGroup>
-        <PackageReference Include="XTR.Identity.Desktop" Version="0.1.0-rc.7" />
+        <PackageReference Include="XTR.Identity.Desktop" Version="$(XtrIdentityVersion)" />
     </ItemGroup>
 </Project>

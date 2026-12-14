@@ -32,7 +32,8 @@ def verify(version, package, manifest=None):
         if text("id") != "MCS.Valuation" or text("version") != version or text("license") != "MIT":
             raise ValueError("Package identity/license mismatch")
         dependencies = metadata.findall("n:metadata/n:dependencies/n:group/n:dependency", ns)
-        if [(item.get("id"), item.get("version")) for item in dependencies] != [("XTR.Identity.Core", "[0.1.0-rc.7]")]:
+        identity_version = "[0.1.0-rc.7]" if version == "0.1.0-rc.1" else "[0.1.0-rc.8]"
+        if [(item.get("id"), item.get("version")) for item in dependencies] != [("XTR.Identity.Core", identity_version)]:
             raise ValueError("Unexpected runtime dependency graph")
         assembly = archive.read("lib/net10.0/MCS.Valuation.dll")
         for private in (b"C:\\Repos\\", b"C:/Repos/", b"mcs-valuation-sdk-internal", b".pdb", b"client_secret"):
