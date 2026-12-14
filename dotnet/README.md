@@ -2,14 +2,14 @@
 
 One .NET 10 SDK supports **Desktop**, **Blazor Server**, and **Blazor WebAssembly**.
 Use `MCS.Valuation` with the appropriate XTR Identity platform package. The current
-`0.1.0-rc.1` prerelease is [published on NuGet](https://www.nuget.org/packages/MCS.Valuation/0.1.0-rc.1).
+`0.1.0-rc.3` prerelease is [published on NuGet](https://www.nuget.org/packages/MCS.Valuation/0.1.0-rc.3).
 
 ```powershell
-dotnet add package MCS.Valuation --version 0.1.0-rc.1
+dotnet add package MCS.Valuation --version 0.1.0-rc.3
 ```
 
 Installation from NuGet.org into a fresh package cache, followed by building and
-running a .NET 10 consumer, was verified on December 11, 2026. See the
+running a .NET 10 consumer, was verified on December 14, 2026. See the
 [release documentation](releases/README.md).
 
 | Application | Identity package | Example |
@@ -27,11 +27,10 @@ Start with [setup and examples](docs/quickstart.md), then read
 [types and errors](docs/integration.md), [batch processing](docs/batches.md), and
 the [method/scope reference](docs/api-reference.md).
 
-The published SDK pins `XTR.Identity.Core` to `0.1.0-rc.7`. The `0.1.0-rc.3`
-candidate pins Core to `0.1.0-rc.8`. Use the matching platform version as
+The SDK pins `XTR.Identity.Core` to `0.1.0-rc.8`. Use the matching platform version as
 described in the [quickstart](docs/quickstart.md).
 
-For unattended jobs on a trusted backend, the candidate adds
+For unattended jobs on a trusted backend, use
 [`ValuationClient.CreateWorkload`](../workloads.md). The package includes the
 Core dependency, so a service can use it without a UI platform package.
 

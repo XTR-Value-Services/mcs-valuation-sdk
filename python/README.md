@@ -1,39 +1,31 @@
 # MCS Valuation SDK for Python
 
-Typed, synchronous access to MCS Valuation for desktop applications and other
-Python integrations that use interactive sign-in.
+Typed, synchronous access to MCS Valuation for interactive applications and
+trusted services that use managed workload keys.
 
-**Current version:** `0.1.0rc6` (prerelease). Compatibility is verified on Windows
+The current prerelease is [`0.1.0rc8`](https://pypi.org/project/mcs-valuation-sdk/0.1.0rc8/). Compatibility is verified on Windows
 and Linux with Python 3.11, 3.12, and 3.13. The package requires Python 3.11 or later;
 other versions and operating systems have not been verified for this release.
 
 ## Install
 
-Create a virtual environment, then install the prerelease from PyPI:
+Create a virtual environment, then install the prerelease from PyPI.
 
 ```sh
-python -m pip install "mcs-valuation-sdk==0.1.0rc6"
+python -m pip install "mcs-valuation-sdk==0.1.0rc8"
 ```
 
 Pin the version above for reproducible integration testing. To request the latest
 available release, including prereleases, use `python -m pip install --upgrade --pre mcs-valuation-sdk`.
 
 The same wheel and its SHA256 checksum are also available from the
-[Python release](https://github.com/XTR-Value-Services/mcs-valuation-sdk/releases/tag/python-v0.1.0rc6).
+[Python release](https://github.com/XTR-Value-Services/mcs-valuation-sdk/releases/tag/python-v0.1.0rc8).
 
-The published `0.1.0rc6` wheel requires `xtr-identity==0.1.0rc7`. The
-`0.1.0rc8` candidate requires `xtr-identity==0.1.0rc8`. If you have the
-candidate wheel, install it from its directory in a fresh virtual environment.
-
-```sh
-python -m pip install ./mcs_valuation_sdk-0.1.0rc8-py3-none-any.whl
-```
-
-Pip resolves XTR Identity and Requests from the configured package index.
+Pip installs `xtr-identity==0.1.0rc8` and Requests from the configured package index.
 You do not need .NET, a backend checkout, or database access.
 
-For unattended jobs on a trusted host, see [workloads](../workloads.md).
-The candidate provides `ValuationClient.connect_workload`.
+For unattended jobs, use [`ValuationClient.connect_workload`](../workloads.md)
+on a trusted host.
 
 ## Interactive setup
 

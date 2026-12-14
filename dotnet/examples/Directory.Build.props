@@ -4,13 +4,11 @@
         <Nullable>enable</Nullable>
         <ImplicitUsings>enable</ImplicitUsings>
         <IsPackable>false</IsPackable>
-        <ValuationVersion>0.1.0-rc.1</ValuationVersion>
-        <XtrIdentityVersion>0.1.0-rc.7</XtrIdentityVersion>
+        <ValuationVersion>0.1.0-rc.3</ValuationVersion>
+        <XtrIdentityVersion>0.1.0-rc.8</XtrIdentityVersion>
     </PropertyGroup>
     <PropertyGroup Condition="'$(ValuationCandidateFeed)' != ''">
         <RestoreAdditionalProjectSources>$(RestoreAdditionalProjectSources);$(ValuationCandidateFeed)</RestoreAdditionalProjectSources>
-        <ValuationVersion>0.1.0-rc.3</ValuationVersion>
-        <XtrIdentityVersion>0.1.0-rc.8</XtrIdentityVersion>
     </PropertyGroup>
     <ItemGroup>
         <PackageReference Include="MCS.Valuation" Version="$(ValuationVersion)" />
