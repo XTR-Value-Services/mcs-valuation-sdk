@@ -5,28 +5,28 @@ repository contains developer guides, examples, and package downloads for vendor
 
 | Language | Package | Current release | Documentation |
 | --- | --- | --- | --- |
-| Python | `mcs-valuation-sdk` | `0.1.0rc6` — prerelease | [Python guide](python/README.md) |
-| .NET | [MCS.Valuation](https://www.nuget.org/packages/MCS.Valuation/0.1.0-rc.1) | `0.1.0-rc.1` — prerelease | [.NET guide](dotnet/README.md) |
+| Python | [mcs-valuation-sdk](https://pypi.org/project/mcs-valuation-sdk/0.1.0rc8/) | `0.1.0rc8` — prerelease | [Python guide](python/README.md) |
+| .NET | [MCS.Valuation](https://www.nuget.org/packages/MCS.Valuation/0.1.0-rc.3) | `0.1.0-rc.3` — prerelease | [.NET guide](dotnet/README.md) |
 
 The [.NET SDK](dotnet/README.md) is available on NuGet and supports Desktop, Blazor
 Server and WebAssembly with one package.
 
 ```powershell
-dotnet add package MCS.Valuation --version 0.1.0-rc.1
+dotnet add package MCS.Valuation --version 0.1.0-rc.3
 ```
 
 Follow the [.NET quickstart](dotnet/docs/quickstart.md) to configure the appropriate
 XTR Identity integration. See the [.NET release documentation](dotnet/releases/README.md)
 for publication and verification details.
 
-For trusted backends, the Python `0.1.0rc8` and .NET `0.1.0-rc.3` candidates
-add [managed workload access](workloads.md) for unattended calculations and batches.
+For unattended calculations and batches on trusted backends, both SDKs support
+[managed workload keys](workloads.md).
 
 ## Get started with interactive Python
 
 1. Obtain an approved MCS public client registration and access to the organizations
    your application will use.
-2. Install the Python prerelease with `python -m pip install "mcs-valuation-sdk==0.1.0rc6"`.
+2. Install the Python prerelease with `python -m pip install "mcs-valuation-sdk==0.1.0rc8"`.
 3. Follow the [Python quickstart](python/docs/quickstart.md), using your own client,
    organization, profile, and plugin-compatible parcel input.
 

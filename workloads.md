@@ -1,8 +1,8 @@
 # Run calculations and batches with a workload key
 
 Use a managed MCS workload key for scheduled jobs or backend services. The
-[Python candidate](python/README.md) `0.1.0rc8` and the
-[.NET candidate](dotnet/docs/quickstart.md#testing-the-rc8-integration)
+[Python SDK](python/README.md) `0.1.0rc8` and the
+[.NET SDK](dotnet/README.md)
 `0.1.0-rc.3` include workload support through XTR Identity RC8. The SDK
 authenticates the workload directly. No interactive client registration,
 browser login or user consent flow is needed.
