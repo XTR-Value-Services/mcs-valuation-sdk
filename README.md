@@ -19,7 +19,10 @@ Follow the [.NET quickstart](dotnet/docs/quickstart.md) to configure the appropr
 XTR Identity integration. See the [.NET release documentation](dotnet/releases/README.md)
 for publication and verification details.
 
-## Get started
+For trusted backends, the Python `0.1.0rc8` and .NET `0.1.0-rc.3` candidates
+add [managed workload access](workloads.md) for unattended calculations and batches.
+
+## Get started with interactive Python
 
 1. Obtain an approved MCS public client registration and access to the organizations
    your application will use.

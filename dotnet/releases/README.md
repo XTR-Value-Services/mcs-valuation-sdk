@@ -1,6 +1,12 @@
 # .NET releases
 
-## Candidate 0.1.0-rc.2
+## Candidate 0.1.0-rc.3
+
+Trusted services can use [managed workload keys](../../workloads.md) for
+unattended calculations and batches. This version retains the Identity RC8
+dependency. See the [RC3 release approval manifest](0.1.0-rc.3.json).
+
+## Previous candidate 0.1.0-rc.2
 
 This candidate upgrades `XTR.Identity.Core` to `0.1.0-rc.8`. Use the same
 version of the Desktop, Blazor Server or Blazor WebAssembly identity package.

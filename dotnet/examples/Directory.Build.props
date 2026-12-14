@@ -9,7 +9,7 @@
     </PropertyGroup>
     <PropertyGroup Condition="'$(ValuationCandidateFeed)' != ''">
         <RestoreAdditionalProjectSources>$(RestoreAdditionalProjectSources);$(ValuationCandidateFeed)</RestoreAdditionalProjectSources>
-        <ValuationVersion>0.1.0-rc.2</ValuationVersion>
+        <ValuationVersion>0.1.0-rc.3</ValuationVersion>
         <XtrIdentityVersion>0.1.0-rc.8</XtrIdentityVersion>
     </PropertyGroup>
     <ItemGroup>

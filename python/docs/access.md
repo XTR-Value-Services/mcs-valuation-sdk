@@ -1,5 +1,8 @@
 # Access and organization selection
 
+For a service using a managed key, follow the [workload guide](../../workloads.md).
+The setup below covers interactive users.
+
 MCS Valuation uses [XTR Identity](https://github.com/XTR-Value-Services/XTR-Identity-SDK)
 for authentication. Follow its Python desktop guidance for public/native client
 registration, loopback redirect URIs, and interactive sign-in. Do not embed a

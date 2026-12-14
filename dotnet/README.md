@@ -27,9 +27,13 @@ Start with [setup and examples](docs/quickstart.md), then read
 [types and errors](docs/integration.md), [batch processing](docs/batches.md), and
 the [method/scope reference](docs/api-reference.md).
 
-The published SDK pins `XTR.Identity.Core` to `0.1.0-rc.7`. The `0.1.0-rc.2`
+The published SDK pins `XTR.Identity.Core` to `0.1.0-rc.7`. The `0.1.0-rc.3`
 candidate pins Core to `0.1.0-rc.8`. Use the matching platform version as
 described in the [quickstart](docs/quickstart.md).
+
+For unattended jobs on a trusted backend, the candidate adds
+[`ValuationClient.CreateWorkload`](../workloads.md). The package includes the
+Core dependency, so a service can use it without a UI platform package.
 
 XTR Identity handles login and token storage. The Valuation SDK has no
 dependency on backend assemblies. Public packages contain compiled binaries
